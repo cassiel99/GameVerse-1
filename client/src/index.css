@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 210 30% 8%;
+  --foreground: 0 0% 100%;
+  --card: 210 25% 12%;
+  --card-foreground: 0 0% 100%;
+  --popover: 210 25% 12%;
+  --popover-foreground: 0 0% 100%;
+  --primary: 200 98% 70%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 210 25% 16%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 210 25% 14%;
+  --muted-foreground: 210 10% 60%;
+  --accent: 210 25% 16%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 210 25% 20%;
+  --input: 210 25% 16%;
+  --ring: 200 98% 70%;
+  --steam-dark: 210 50% 15%;
+  --steam-medium: 210 40% 25%;
+  --steam-blue: 200 98% 70%;
+  --gaming-dark: 210 30% 8%;
+  --gaming-surface: 210 25% 12%;
+  --gaming-border: 210 25% 20%;
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: 210 30% 8%;
+  --foreground: 0 0% 100%;
+  --card: 210 25% 12%;
+  --card-foreground: 0 0% 100%;
+  --popover: 210 25% 12%;
+  --popover-foreground: 0 0% 100%;
+  --primary: 200 98% 70%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 210 25% 16%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 210 25% 14%;
+  --muted-foreground: 210 10% 60%;
+  --accent: 210 25% 16%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 210 25% 20%;
+  --input: 210 25% 16%;
+  --ring: 200 98% 70%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    font-family: var(--font-sans);
+  }
+}
+
+
+
+@layer utilities {
+  .steam-gradient {
+    background: linear-gradient(135deg, hsl(var(--steam-dark)) 0%, hsl(var(--steam-medium)) 100%);
+  }
+
+  .gaming-gradient {
+    background: linear-gradient(135deg, hsl(var(--gaming-dark)) 0%, hsl(var(--gaming-surface)) 100%);
+  }
+}

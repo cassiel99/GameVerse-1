@@ -1,0 +1,690 @@
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DomenDomen - Premier Steam Game Reviews & Analysis</title>
+    <meta name="description" content="Discover in-depth reviews and analysis of the best Steam games including War Thunder, The Messenger, SUPERVIVE, and Stronghold Crusader. Your trusted gaming review destination.">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="DomenDomen - Premier Steam Game Reviews">
+    <meta property="og:description" content="Expert reviews and analysis of top Steam games">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://domendomen.com">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=630">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="DomenDomen - Premier Steam Game Reviews">
+    <meta name="twitter:description" content="Expert reviews and analysis of top Steam games">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=630">
+    
+    <link rel="canonical" href="https://domendomen.com">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    'steam-dark': '#1B2838',
+                    'steam-medium': '#2A475E',
+                    'steam-blue': '#66C0F4',
+                    'gaming-dark': '#0F1419',
+                    'gaming-surface': '#1E2328',
+                    'gaming-border': '#3C4043'
+                },
+                fontFamily: {
+                    'inter': ['Inter', 'sans-serif'],
+                    'mono': ['JetBrains Mono', 'monospace']
+                }
+            }
+        }
+    };
+    </script>
+</head>
+<body class="bg-gaming-dark text-white font-inter">
+    
+    <!-- Age Verification Modal -->
+    <div id="ageModal" class="fixed inset-0 bg-black bg-opacity-80 z-50 flex items-center justify-center p-4">
+        <div class="bg-gaming-surface border border-gaming-border rounded-xl max-w-md w-full p-8 text-center">
+            <div class="mb-6">
+                <i class="fas fa-exclamation-triangle text-yellow-500 text-4xl mb-4"></i>
+                <h2 class="text-2xl font-bold mb-2">Age Verification Required</h2>
+                <p class="text-gray-300">Are you 18 years of age or older?</p>
+                <p class="text-sm text-gray-400 mt-2">This website contains gaming content that may not be suitable for minors.</p>
+            </div>
+            <div class="flex gap-4">
+                <button id="ageYes" class="flex-1 bg-steam-blue hover:bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg transition duration-300">
+                    Yes, I am 18+
+                </button>
+                <button id="ageNo" class="flex-1 bg-gray-600 hover:bg-gray-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-300">
+                    No
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cookie Consent Banner -->
+    <div id="cookieBanner" class="fixed bottom-0 left-0 right-0 bg-gaming-surface border-t border-gaming-border p-4 z-40 hidden">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
+            <div class="flex-1 min-w-0">
+                <p class="text-sm text-gray-300">
+                    We use cookies to enhance your browsing experience and analyze site traffic. By continuing to use this site, you agree to our 
+                    <a href="/privacy-policy" class="text-steam-blue hover:underline">Privacy Policy</a> and 
+                    <a href="/cookie-policy" class="text-steam-blue hover:underline">Cookie Policy</a>.
+                </p>
+            </div>
+            <div class="flex gap-2">
+                <button id="acceptCookies" class="bg-steam-blue hover:bg-blue-600 text-white px-4 py-2 rounded text-sm font-medium transition duration-300">
+                    Accept All
+                </button>
+                <button id="declineCookies" class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded text-sm font-medium transition duration-300">
+                    Decline
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-steam-dark border-b border-gaming-border sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <a href="/" class="flex items-center space-x-2">
+                        <i class="fas fa-gamepad text-steam-blue text-2xl"></i>
+                        <span class="text-xl font-bold">DomenDomen</span>
+                    </a>
+                </div>
+                
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="/" class="text-steam-blue border-b-2 border-steam-blue px-3 py-2 text-sm font-medium">Home</a>
+                        <a href="/games" class="text-gray-300 hover:text-white px-3 py-2 text-sm font-medium transition duration-300">Games</a>
+                        <a href="/reviews" class="text-gray-300 hover:text-white px-3 py-2 text-sm font-medium transition duration-300">Reviews</a>
+                        <a href="/news" class="text-gray-300 hover:text-white px-3 py-2 text-sm font-medium transition duration-300">News</a>
+                        <a href="/guides" class="text-gray-300 hover:text-white px-3 py-2 text-sm font-medium transition duration-300">Guides</a>
+                        <a href="/about" class="text-gray-300 hover:text-white px-3 py-2 text-sm font-medium transition duration-300">About</a>
+                        <a href="/contact" class="text-gray-300 hover:text-white px-3 py-2 text-sm font-medium transition duration-300">Contact</a>
+                    </div>
+                </div>
+                
+                <button id="mobile-menu-btn" class="md:hidden text-gray-300 hover:text-white">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-steam-medium">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="/" class="text-steam-blue block px-3 py-2 text-base font-medium">Home</a>
+                <a href="/games" class="text-gray-300 hover:text-white block px-3 py-2 text-base font-medium">Games</a>
+                <a href="/reviews" class="text-gray-300 hover:text-white block px-3 py-2 text-base font-medium">Reviews</a>
+                <a href="/news" class="text-gray-300 hover:text-white block px-3 py-2 text-base font-medium">News</a>
+                <a href="/guides" class="text-gray-300 hover:text-white block px-3 py-2 text-base font-medium">Guides</a>
+                <a href="/about" class="text-gray-300 hover:text-white block px-3 py-2 text-base font-medium">About</a>
+                <a href="/contact" class="text-gray-300 hover:text-white block px-3 py-2 text-base font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden">
+        <!-- Gaming background with modern warfare theme -->
+        <div class="absolute inset-0 bg-gradient-to-br from-steam-dark via-gaming-dark to-black"></div>
+        <div class="absolute inset-0 opacity-20" style="background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080'); background-size: cover; background-position: center;"></div>
+        
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6">
+                    Premier <span class="text-steam-blue">Steam Game</span> Reviews
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto">
+                    Discover in-depth analysis and expert reviews of the hottest Steam games. From epic battles to indie gems, we cover it all.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#featured-games" class="bg-steam-blue hover:bg-blue-600 text-white font-semibold py-3 px-8 rounded-lg transition duration-300 inline-flex items-center justify-center">
+                        <i class="fas fa-play mr-2"></i>
+                        Explore Games
+                    </a>
+                    <a href="/reviews" class="border border-steam-blue text-steam-blue hover:bg-steam-blue hover:text-white font-semibold py-3 px-8 rounded-lg transition duration-300 inline-flex items-center justify-center">
+                        <i class="fas fa-star mr-2"></i>
+                        Read Reviews
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Games Section -->
+    <section id="featured-games" class="py-16 bg-gaming-surface">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Featured Steam Games</h2>
+                <p class="text-xl text-gray-300">Hand-picked games with comprehensive reviews and analysis</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- War Thunder -->
+                <div class="bg-steam-dark rounded-xl overflow-hidden border border-gaming-border hover:border-steam-blue transition duration-300 group">
+                    <!-- Realistic military combat scene with tanks and aircraft -->
+                    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400" alt="War Thunder - Military vehicle combat" class="w-full h-48 object-cover" />
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-2xl font-bold">War Thunder</h3>
+                            <div class="flex items-center">
+                                <i class="fas fa-star text-yellow-500 mr-1"></i>
+                                <span class="text-steam-blue font-semibold">8.5/10</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 mb-4">Comprehensive free-to-play MMO military game featuring realistic combat across air, land, and sea with over 2,500 vehicles from early 20th century to modern combat units.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-steam-blue text-xs px-2 py-1 rounded">Free-to-Play</span>
+                            <span class="bg-gray-600 text-xs px-2 py-1 rounded">MMO</span>
+                            <span class="bg-gray-600 text-xs px-2 py-1 rounded">Combat</span>
+                            <span class="bg-gray-600 text-xs px-2 py-1 rounded">Military</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <a href="https://store.steampowered.com/app/236390/War_Thunder/" target="_blank" class="flex-1 bg-steam-blue hover:bg-blue-600 text-white text-center py-2 px-4 rounded font-medium transition duration-300">
+                                <i class="fab fa-steam mr-2"></i>View on Steam
+                            </a>
+                            <a href="/games/war-thunder" class="flex-1 border border-steam-blue text-steam-blue hover:bg-steam-blue hover:text-white text-center py-2 px-4 rounded font-medium transition duration-300">
+                                Read Review
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- The Messenger -->
+                <div class="bg-steam-dark rounded-xl overflow-hidden border border-gaming-border hover:border-steam-blue transition duration-300 group">
+                    <!-- Retro pixel art ninja landscape -->
+                    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400" alt="The Messenger - 2D ninja adventure" class="w-full h-48 object-cover" />
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-2xl font-bold">The Messenger</h3>
+                            <div class="flex items-center">
+                                <i class="fas fa-star text-yellow-500 mr-1"></i>
+                                <span class="text-steam-blue font-semibold">9.3/10</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 mb-4">Epic 2D action platformer that evolves into a time-traveling Metroidvania adventure. Features dynamic gameplay with stunning 8-bit and 16-bit visuals as you journey through past and future.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-steam-blue text-xs px-2 py-1 rounded">Indie</span>
+                            <span class="bg-gray-600 text-xs px-2 py-1 rounded">Platformer</span>
+                            <span class="bg-gray-600 text-xs px-2 py-1 rounded">Metroidvania</span>
+                            <span class="bg-gray-600 text-xs px-2 py-1 rounded">Pixel Art</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <a href="https://store.steampowered.com/app/764790/The_Messenger/" target="_blank" class="flex-1 bg-steam-blue hover:bg-blue-600 text-white text-center py-2 px-4 rounded font-medium transition duration-300">
+                                <i class="fab fa-steam mr-2"></i>View on Steam
+                            </a>
+                            <a href="/games/the-messenger" class="flex-1 border border-steam-blue text-steam-blue hover:bg-steam-blue hover:text-white text-center py-2 px-4 rounded font-medium transition duration-300">
+                                Read Review
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUPERVIVE -->
+                <div class="bg-steam-dark rounded-xl overflow-hidden border border-gaming-border hover:border-steam-blue transition duration-300 group">
+                    <!-- Action-packed battle royale scene with multiple characters -->
+                    <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400" alt="SUPERVIVE - Action battle royale" class="w-full h-48 object-cover" />
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-2xl font-bold">SUPERVIVE</h3>
+                            <div class="flex items-center">
+                                <i class="fas fa-star text-yellow-500 mr-1"></i>
+                                <span class="text-steam-blue font-semibold">8.8/10</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 mb-4">Fast-paced action battle royale with 20+ unique hunters and endless playstyles. Features theorycraft builds, gamebreaking loadouts, and multi-squad teamfights in the sky.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-steam-blue text-xs px-2 py-1 rounded">Battle Royale</span>
+                            <span class="bg-gray-600 text-xs px-2 py-1 rounded">Action</span>
+                            <span class="bg-gray-600 text-xs px-2 py-1 rounded">Multiplayer</span>
+                            <span class="bg-gray-600 text-xs px-2 py-1 rounded">PvP</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <a href="https://store.steampowered.com/app/1283700/SUPERVIVE/" target="_blank" class="flex-1 bg-steam-blue hover:bg-blue-600 text-white text-center py-2 px-4 rounded font-medium transition duration-300">
+                                <i class="fab fa-steam mr-2"></i>View on Steam
+                            </a>
+                            <a href="/games/supervive" class="flex-1 border border-steam-blue text-steam-blue hover:bg-steam-blue hover:text-white text-center py-2 px-4 rounded font-medium transition duration-300">
+                                Read Review
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stronghold Crusader Definitive Edition -->
+                <div class="bg-steam-dark rounded-xl overflow-hidden border border-gaming-border hover:border-steam-blue transition duration-300 group">
+                    <!-- Medieval castle and siege warfare scene -->
+                    <img src="https://images.unsplash.com/photo-1549388604-817d15aa0110?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400" alt="Stronghold Crusader - Medieval strategy" class="w-full h-48 object-cover" />
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-2xl font-bold">Stronghold Crusader</h3>
+                            <div class="flex items-center">
+                                <i class="fas fa-star text-yellow-500 mr-1"></i>
+                                <span class="text-steam-blue font-semibold">8.1/10</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 mb-4">Classic real-time strategy game featuring medieval castle building and siege warfare set during the Crusades. Enhanced graphics and modern compatibility in the Definitive Edition.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-steam-blue text-xs px-2 py-1 rounded">Strategy</span>
+                            <span class="bg-gray-600 text-xs px-2 py-1 rounded">RTS</span>
+                            <span class="bg-gray-600 text-xs px-2 py-1 rounded">Medieval</span>
+                            <span class="bg-gray-600 text-xs px-2 py-1 rounded">Classic</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <a href="https://store.steampowered.com/app/3024040/Stronghold_Crusader_Definitive_Edition/" target="_blank" class="flex-1 bg-steam-blue hover:bg-blue-600 text-white text-center py-2 px-4 rounded font-medium transition duration-300">
+                                <i class="fab fa-steam mr-2"></i>View on Steam
+                            </a>
+                            <a href="/games/stronghold-crusader" class="flex-1 border border-steam-blue text-steam-blue hover:bg-steam-blue hover:text-white text-center py-2 px-4 rounded font-medium transition duration-300">
+                                Read Review
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Player Reviews Section -->
+    <section class="py-16 bg-gaming-dark">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">What Players Are Saying</h2>
+                <p class="text-xl text-gray-300">Real reviews from our gaming community</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Review 1 - War Thunder -->
+                <div class="bg-gaming-surface border border-gaming-border rounded-xl p-6 hover:border-steam-blue transition duration-300">
+                    <div class="flex items-center mb-4">
+                        <!-- Player avatar placeholder -->
+                        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" alt="Player avatar" class="w-12 h-12 rounded-full mr-3" />
+                        <div>
+                            <h4 class="font-semibold">MikeTheTank92</h4>
+                            <div class="flex items-center">
+                                <i class="fas fa-star text-yellow-500 text-sm mr-1"></i>
+                                <span class="text-sm text-gray-300">War Thunder</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-4">"War Thunder is absolutely incredible! The realism is unmatched - you can feel every hit on your tank. With over 2,500 vehicles, there's always something new to master. The graphics are stunning and the physics feel authentic."</p>
+                    <div class="flex items-center justify-between text-sm text-gray-400">
+                        <span>Verified Purchase</span>
+                        <span>1,247 hours played</span>
+                    </div>
+                </div>
+
+                <!-- Review 2 - The Messenger -->
+                <div class="bg-gaming-surface border border-gaming-border rounded-xl p-6 hover:border-steam-blue transition duration-300">
+                    <div class="flex items-center mb-4">
+                        <!-- Player avatar placeholder -->
+                        <img src="https://pixabay.com/get/g85feaa8cf523255e726a2e657f616cf03fca7a6a41ceb217052040171b35e5e3f807dcbe16ebbeeedbfeee023e0de901e5d56eeb3c1a8bf61cad69e14e64f872_1280.jpg" alt="Player avatar" class="w-12 h-12 rounded-full mr-3" />
+                        <div>
+                            <h4 class="font-semibold">PixelNinja2024</h4>
+                            <div class="flex items-center">
+                                <i class="fas fa-star text-yellow-500 text-sm mr-1"></i>
+                                <span class="text-sm text-gray-300">The Messenger</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-4">"The Messenger blew my mind! It starts as a classic platformer but transforms into an amazing Metroidvania. The time-travel mechanic changing from 8-bit to 16-bit graphics is pure genius. Tight controls and great humor too!"</p>
+                    <div class="flex items-center justify-between text-sm text-gray-400">
+                        <span>Verified Purchase</span>
+                        <span>42 hours played</span>
+                    </div>
+                </div>
+
+                <!-- Review 3 - SUPERVIVE -->
+                <div class="bg-gaming-surface border border-gaming-border rounded-xl p-6 hover:border-steam-blue transition duration-300">
+                    <div class="flex items-center mb-4">
+                        <!-- Player avatar placeholder -->
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" alt="Player avatar" class="w-12 h-12 rounded-full mr-3" />
+                        <div>
+                            <h4 class="font-semibold">BattleRoyaleFan</h4>
+                            <div class="flex items-center">
+                                <i class="fas fa-star text-yellow-500 text-sm mr-1"></i>
+                                <span class="text-sm text-gray-300">SUPERVIVE</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-4">"SUPERVIVE is a fresh take on battle royale! The variety of hunters and build customization is incredible. Fast-paced action that keeps you on your toes. Finally, a BR that feels truly innovative and not pay-to-win!"</p>
+                    <div class="flex items-center justify-between text-sm text-gray-400">
+                        <span>Verified Purchase</span>
+                        <span>156 hours played</span>
+                    </div>
+                </div>
+
+                <!-- Review 4 - Stronghold Crusader -->
+                <div class="bg-gaming-surface border border-gaming-border rounded-xl p-6 hover:border-steam-blue transition duration-300">
+                    <div class="flex items-center mb-4">
+                        <!-- Player avatar placeholder -->
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" alt="Player avatar" class="w-12 h-12 rounded-full mr-3" />
+                        <div>
+                            <h4 class="font-semibold">CastleBuilder</h4>
+                            <div class="flex items-center">
+                                <i class="fas fa-star text-yellow-500 text-sm mr-1"></i>
+                                <span class="text-sm text-gray-300">Stronghold Crusader</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-4">"A timeless strategy classic! The Definitive Edition brings modern polish to this masterpiece. Building castles and managing siege warfare never gets old. Perfect balance of economy and military strategy."</p>
+                    <div class="flex items-center justify-between text-sm text-gray-400">
+                        <span>Verified Purchase</span>
+                        <span>89 hours played</span>
+                    </div>
+                </div>
+
+                <!-- Review 5 - General -->
+                <div class="bg-gaming-surface border border-gaming-border rounded-xl p-6 hover:border-steam-blue transition duration-300">
+                    <div class="flex items-center mb-4">
+                        <!-- Player avatar placeholder -->
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" alt="Player avatar" class="w-12 h-12 rounded-full mr-3" />
+                        <div>
+                            <h4 class="font-semibold">GameReviewer2025</h4>
+                            <div class="flex items-center">
+                                <i class="fas fa-star text-yellow-500 text-sm mr-1"></i>
+                                <span class="text-sm text-gray-300">DomenDomen User</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-4">"DomenDomen has become my go-to source for Steam game reviews. Their analysis is thorough and honest. They helped me discover some amazing games I would have missed otherwise. Highly recommend following their reviews!"</p>
+                    <div class="flex items-center justify-between text-sm text-gray-400">
+                        <span>Active User</span>
+                        <span>6 months member</span>
+                    </div>
+                </div>
+
+                <!-- Review 6 - General -->
+                <div class="bg-gaming-surface border border-gaming-border rounded-xl p-6 hover:border-steam-blue transition duration-300">
+                    <div class="flex items-center mb-4">
+                        <!-- Player avatar placeholder -->
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80" alt="Player avatar" class="w-12 h-12 rounded-full mr-3" />
+                        <div>
+                            <h4 class="font-semibold">IndieGameLover</h4>
+                            <div class="flex items-center">
+                                <i class="fas fa-star text-yellow-500 text-sm mr-1"></i>
+                                <span class="text-sm text-gray-300">DomenDomen User</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-4">"Love the variety of games covered here! From massive multiplayer experiences like War Thunder to indie gems like The Messenger. The reviews are detailed and help me make informed purchasing decisions."</p>
+                    <div class="flex items-center justify-between text-sm text-gray-400">
+                        <span>Active User</span>
+                        <span>1 year member</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="py-16 bg-gaming-surface">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Why Choose DomenDomen?</h2>
+                <p class="text-xl text-gray-300">Your trusted destination for Steam game analysis</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center p-6">
+                    <div class="bg-steam-blue w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-search text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">In-Depth Analysis</h3>
+                    <p class="text-gray-300">Comprehensive reviews covering gameplay, graphics, performance, and value for money.</p>
+                </div>
+                
+                <div class="text-center p-6">
+                    <div class="bg-steam-blue w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-users text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Community Driven</h3>
+                    <p class="text-gray-300">Real player reviews and ratings from our active gaming community.</p>
+                </div>
+                
+                <div class="text-center p-6">
+                    <div class="bg-steam-blue w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-clock text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Always Updated</h3>
+                    <p class="text-gray-300">Latest game releases, updates, and industry news delivered fresh daily.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="py-16 bg-steam-dark">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Stay Updated</h2>
+            <p class="text-xl text-gray-300 mb-8">Get the latest game reviews and industry news delivered to your inbox</p>
+            
+            <form class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                <input type="email" placeholder="Enter your email" class="flex-1 px-4 py-3 bg-gaming-surface border border-gaming-border rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-steam-blue" required>
+                <button type="submit" class="bg-steam-blue hover:bg-blue-600 text-white font-semibold py-3 px-8 rounded-lg transition duration-300">
+                    Subscribe
+                </button>
+            </form>
+            
+            <p class="text-sm text-gray-400 mt-4">No spam, unsubscribe at any time. Read our <a href="/privacy-policy" class="text-steam-blue hover:underline">Privacy Policy</a>.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gaming-dark border-t border-gaming-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <!-- Responsible Gaming Notice -->
+            <div class="bg-yellow-900 border border-yellow-700 rounded-lg p-6 mb-8">
+                <div class="flex items-center mb-4">
+                    <i class="fas fa-exclamation-triangle text-yellow-500 text-2xl mr-3"></i>
+                    <h3 class="text-xl font-bold text-yellow-100">Important Notice - 18+ Only</h3>
+                </div>
+                <p class="text-yellow-100 mb-4">
+                    This website is intended for users aged 18 years and older. We promote responsible gaming and provide resources for those who may need support.
+                </p>
+                
+                <!-- Responsible Gaming Logos -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <!-- GamCare logo placeholder -->
+                    <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=100" alt="GamCare - Responsible Gaming Support" class="h-12 object-contain bg-white rounded p-1" />
+                    <!-- GambleAware logo placeholder -->
+                    <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=100" alt="GambleAware - Responsible Gaming" class="h-12 object-contain bg-white rounded p-1" />
+                    <!-- Gordon Moody logo placeholder -->
+                    <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=100" alt="Gordon Moody Association" class="h-12 object-contain bg-white rounded p-1" />
+                    <!-- Additional responsible gaming logo -->
+                    <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=100" alt="Responsible Gaming Council" class="h-12 object-contain bg-white rounded p-1" />
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Brand -->
+                <div class="col-span-1">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-gamepad text-steam-blue text-2xl"></i>
+                        <span class="text-xl font-bold">DomenDomen</span>
+                    </div>
+                    <p class="text-gray-300 mb-4">Your premier destination for Steam game reviews and analysis. Discover your next gaming adventure with us.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-steam-blue transition duration-300">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-steam-blue transition duration-300">
+                            <i class="fab fa-discord text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-steam-blue transition duration-300">
+                            <i class="fab fa-youtube text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-steam-blue transition duration-300">
+                            <i class="fab fa-twitch text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Games -->
+                <div>
+                    <h3 class="font-semibold mb-4">Featured Games</h3>
+                    <ul class="space-y-2">
+                        <li><a href="/games/war-thunder" class="text-gray-300 hover:text-steam-blue transition duration-300">War Thunder</a></li>
+                        <li><a href="/games/the-messenger" class="text-gray-300 hover:text-steam-blue transition duration-300">The Messenger</a></li>
+                        <li><a href="/games/supervive" class="text-gray-300 hover:text-steam-blue transition duration-300">SUPERVIVE</a></li>
+                        <li><a href="/games/stronghold-crusader" class="text-gray-300 hover:text-steam-blue transition duration-300">Stronghold Crusader</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Content -->
+                <div>
+                    <h3 class="font-semibold mb-4">Content</h3>
+                    <ul class="space-y-2">
+                        <li><a href="/reviews" class="text-gray-300 hover:text-steam-blue transition duration-300">Game Reviews</a></li>
+                        <li><a href="/news" class="text-gray-300 hover:text-steam-blue transition duration-300">Gaming News</a></li>
+                        <li><a href="/guides" class="text-gray-300 hover:text-steam-blue transition duration-300">Game Guides</a></li>
+                        <li><a href="/previews" class="text-gray-300 hover:text-steam-blue transition duration-300">Game Previews</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Legal & Support -->
+                <div>
+                    <h3 class="font-semibold mb-4">Legal & Support</h3>
+                    <ul class="space-y-2">
+                        <li><a href="/privacy-policy" class="text-gray-300 hover:text-steam-blue transition duration-300">Privacy Policy</a></li>
+                        <li><a href="/terms-of-use" class="text-gray-300 hover:text-steam-blue transition duration-300">Terms of Use</a></li>
+                        <li><a href="/gdpr" class="text-gray-300 hover:text-steam-blue transition duration-300">GDPR Compliance</a></li>
+                        <li><a href="/responsible-gaming" class="text-gray-300 hover:text-steam-blue transition duration-300">Responsible Gaming</a></li>
+                        <li><a href="/contact" class="text-gray-300 hover:text-steam-blue transition duration-300">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Contact Information -->
+            <div class="border-t border-gaming-border pt-8 mt-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                    <div class="flex items-center">
+                        <i class="fas fa-envelope text-steam-blue mr-3"></i>
+                        <a href="mailto:contact@domendomen.com" class="text-gray-300 hover:text-steam-blue transition duration-300">contact@domendomen.com</a>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-phone text-steam-blue mr-3"></i>
+                        <a href="tel:+1234567890" class="text-gray-300 hover:text-steam-blue transition duration-300">+1 (234) 567-890</a>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-map-marker-alt text-steam-blue mr-3"></i>
+                        <span class="text-gray-300">Gaming District, Tech City</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Copyright -->
+            <div class="border-t border-gaming-border pt-6 mt-6 text-center">
+                <p class="text-gray-400 text-sm">
+                    © 2025 DomenDomen. All rights reserved. This website is for users 18+ only.
+                    <br>
+                    We are committed to responsible gaming. If you need help, please visit 
+                    <a href="https://www.gamcare.org.uk" target="_blank" class="text-steam-blue hover:underline">GamCare</a> or 
+                    <a href="https://www.gambleaware.org" target="_blank" class="text-steam-blue hover:underline">GambleAware</a>.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Age verification functionality
+        (function() {
+            const ageModal = document.getElementById('ageModal');
+            const ageYes = document.getElementById('ageYes');
+            const ageNo = document.getElementById('ageNo');
+            
+            // Check if user has already verified age
+            const ageVerified = localStorage.getItem('ageVerified');
+            
+            if (!ageVerified) {
+                ageModal.style.display = 'flex';
+            } else {
+                ageModal.style.display = 'none';
+                showCookieBanner();
+            }
+            
+            ageYes.addEventListener('click', function() {
+                localStorage.setItem('ageVerified', 'true');
+                ageModal.style.display = 'none';
+                showCookieBanner();
+            });
+            
+            ageNo.addEventListener('click', function() {
+                window.location.href = 'https://www.google.com';
+            });
+        })();
+
+        // Cookie consent functionality
+        function showCookieBanner() {
+            const cookieBanner = document.getElementById('cookieBanner');
+            const acceptCookies = document.getElementById('acceptCookies');
+            const declineCookies = document.getElementById('declineCookies');
+            
+            // Check if user has already made a choice
+            const cookieChoice = localStorage.getItem('cookieChoice');
+            
+            if (!cookieChoice) {
+                cookieBanner.classList.remove('hidden');
+            }
+            
+            acceptCookies.addEventListener('click', function() {
+                localStorage.setItem('cookieChoice', 'accepted');
+                cookieBanner.classList.add('hidden');
+                // TODO: Initialize analytics and tracking scripts
+            });
+            
+            declineCookies.addEventListener('click', function() {
+                localStorage.setItem('cookieChoice', 'declined');
+                cookieBanner.classList.add('hidden');
+                // TODO: Disable non-essential cookies
+            });
+        }
+
+        // Mobile menu functionality
+        (function() {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+        })();
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Newsletter form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input[type="email"]').value;
+            
+            // TODO: Implement newsletter subscription logic
+            alert('Thank you for subscribing! We\'ll keep you updated with the latest gaming news.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
